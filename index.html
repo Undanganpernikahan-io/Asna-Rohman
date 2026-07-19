@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Undangan Pernikahan Asna & Rohman</title>
+  
+  <style>
+    /* JAVA MODERN MINIMALIST THEME (NO GREEN) */
+    :root {
+      --bg-cream: #f9f6f0;       /* Krem estetik dasar */
+      --javanese-brown: #4a3424; /* Cokelat klasik / kayu */
+      --terracotta: #b56b4d;     /* Terracotta hangat untuk aksen */
+      --text-dark: #2c2520;
+      --text-muted: #70655e;
+      --card-bg: #f1eae1;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      background-color: #000;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    /* INTRO CONTAINER */
+    .intro-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 999;
+      overflow: hidden;
+      background: var(--bg-cream);
+      transition: opacity 1s ease-in-out;
+      cursor: pointer;
+    }
+
+    .intro-container video {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      min-width: 100%;
+      min-height: 100%;
+      transform: translate(-50%, -50%);
+      object-fit: cover;
+    }
+
+    .action-area {
+      position: absolute;
+      z-index: 10;
+      bottom: 12%;
+      left: 50%;
+      transform: translate(-50%, 0);
+      text-align: center;
+      width: 85%;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.6s ease-in-out;
+    }
+
+    .action-area.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .kepada-yth {
+      background: rgba(249, 246, 240, 0.9);
+      backdrop-filter: blur(4px);
+      padding: 15px;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      color: var(--text-dark);
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .kepada-yth p {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+    }
+
+    .kepada-yth h3 {
+      font-size: 1.3rem;
+      margin-top: 5px;
+      font-family: 'Georgia', serif;
+      color: var(--javanese-brown);
+    }
+
+    .btn-buka {
+      padding: 12px 35px;
+      background: var(--javanese-brown);
+      color: #fff;
+      border: none;
+      border-radius: 25px;
+      font-weight: bold;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      letter-spacing: 1px;
+    }
+
+    /* tombol suara jika musik belum bisa autoplay (fallback) */
+    .btn-enable-sound {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1000;
+      background: rgba(74,52,36,0.9);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: none;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    .btn-enable-sound.show { display: block; }
+
+    /* FLOATING MUSIC BUTTON */
+    .btn-music-floating {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 998;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background: var(--javanese-brown);
+      border: none;
+      color: white;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: putarPiringan 4s linear infinite;
+    }
+
+    @keyframes putarPiringan { 100% { transform: rotate(360deg); } }
+    .btn-music-floating.paused { animation-play-state: paused; }
+
+    /* MAIN CONTENT WRAPPER */
+    .main-invitation {
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      max-width: 450px;
+      margin: 0 auto;
+      position: relative;
+      min-height: 100vh;
+      display: none;
+    }
+
+    /* SECTIONS GLOBAL */
+    section {
+      padding: 50px 24px;
+      text-align: center;
+      border-bottom: 1px dashed rgba(74, 52, 36, 0.1);
+    }
+
+    .section-title-sub {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--terracotta);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .section-title-main {
+      font-family: 'Georgia', serif;
+      font-size: 1.6rem;
+      color: var(--javanese-brown);
+      margin-bottom: 20px;
+    }
+
+    /* MENU 1: COVER/HEADER ISI (BACKGROUND FOTO) */
+    .sec-cover {
+      height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      border-bottom: none;
+
+      /* GANTI 'foto-cover.jpg' dengan nama file foto kamu */
+      background-image: url('foto-cover.jpeg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    /* overlay gelap supaya teks tetap kebaca di atas foto */
+    .sec-cover::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.35) 0%,
+        rgba(0,0,0,0.15) 40%,
+        rgba(0,0,0,0.55) 100%
+      );
+      z-index: 1;
+    }
+
+    /* pastikan semua teks di dalam cover tampil di atas overlay */
+    .sec-cover > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .cover-sub {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      color: #f2ece2;
+      margin-bottom: 15px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+    .cover-names {
+      font-family: 'Georgia', serif;
+      font-size: 2.2rem;
+      color: #ffffff;
+      line-height: 1.4;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.45);
+    }
+    .cover-ampersand {
+      font-family: 'Georgia', serif;
+      font-size: 1.6rem;
+      color: var(--terracotta);
+      margin: 5px 0;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.45);
+    }
+    .cover-date {
+      font-size: 0.85rem;
+      color: #f2ece2;
+      margin-top: 25px;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+
+    /* MENU 2: PROFIL MEMPELAI (ARCH DESIGN) */
+    .sec-mempelai p.opening {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 35px;
+    }
+    .mempelai-wrapper {
+      margin-bottom: 40px;
+    }
+    .arch-frame {
+      width: 170px;
+      height: 230px;
+      margin: 0 auto 16px;
+      border-top-left-radius: 85px;
+      border-top-right-radius: 85px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+    }
+    .arch-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .mempelai-name {
+      font-family: 'Georgia', serif;
+      font-size: 1.35rem;
+      color: var(--javanese-brown);
+      margin-bottom: 4px;
+    }
+    .mempelai-parents {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* MENU 3: COUNTDOWN TIMER */
+    .countdown-container {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 15px;
+    }
+    .countdown-box {
+      background: var(--card-bg);
+      width: 68px;
+      padding: 12px 0;
+      border-radius: 12px;
+      text-align: center;
+    }
+    .countdown-box .num {
+      font-family: 'Georgia', serif;
+      font-size: 1.35rem;
+      color: var(--javanese-brown);
+      display: block;
+      font-weight: bold;
+    }
+    .countdown-box .label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+
+    /* MENU 4: RANGKAIAN ACARA */
+    .acara-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 25px 20px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .acara-title {
+      font-family: 'Georgia', serif;
+      font-size: 1.2rem;
+      color: var(--javanese-brown);
+      margin-bottom: 10px;
+    }
+    .acara-date, .acara-time {
+      font-size: 0.8rem;
+      color: var(--terracotta);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .acara-time {
+      color: var(--text-dark);
+      margin-bottom: 12px;
+    }
+    .acara-venue {
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+    .acara-address {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* MENU 5: DENAH LOKASI (MAPS) */
+    .map-wrapper {
+      background: var(--card-bg);
+      padding: 12px;
+      border-radius: 16px;
+      margin-bottom: 16px;
+    }
+    .map-container {
+      width: 100%;
+      height: 220px;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    .btn-maps {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--javanese-brown);
+      color: white;
+      text-decoration: none;
+      padding: 12px 30px;
+      border-radius: 25px;
+      font-weight: bold;
+      font-size: 0.85rem;
+    }
+
+    /* MENU 6: KOTAK UCAPAN (RSVP) */
+    .form-box {
+      background: var(--card-bg);
+      padding: 24px 20px;
+      border-radius: 16px;
+    }
+    .form-box input, .form-box select, .form-box textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 8px;
+      background: #fdfcf9;
+      font-size: 0.85rem;
+      color: var(--text-dark);
+      outline: none;
+    }
+    .form-box button {
+      width: 100%;
+      padding: 12px;
+      background: var(--javanese-brown);
+      color: white;
+      border: none;
+      border-radius: 25px;
+      font-weight: bold;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .ucapan-feed {
+      margin-top: 15px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* FOOTER BANNER JAVANESE BROWN */
+    .sec-footer {
+      background: var(--javanese-brown);
+      color: #f9f6f0;
+      padding: 40px 24px 30px;
+      border-bottom: none;
+    }
+    .footer-names {
+      font-family: 'Georgia', serif;
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
+    .footer-thanks {
+      font-size: 0.8rem;
+      opacity: 0.8;
+      line-height: 1.5;
+    }
+    .credit-text {
+      margin-top: 25px;
+      font-size: 0.8rem;
+      opacity: 0.85;
+      line-height: 1.6;
+      border-top: 1px dashed rgba(255,255,255,0.15);
+      padding-top: 15px;
+    }
+    .credit-text a {
+      font-weight: bold;
+    }
+
+    /* MENU AYAT SUCI AL-QURAN */
+    .sec-ayat {
+      background: var(--card-bg);
+    }
+    .ayat-arab {
+      font-size: 1.6rem;
+      line-height: 2.4;
+      color: var(--javanese-brown);
+      margin-bottom: 18px;
+      direction: rtl;
+      font-family: 'Traditional Arabic', 'Scheherazade New', 'Amiri', serif;
+    }
+    .ayat-latin {
+      font-size: 0.8rem;
+      font-style: italic;
+      color: var(--terracotta);
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+    .ayat-arti {
+      font-size: 0.85rem;
+      color: var(--text-dark);
+      line-height: 1.7;
+      margin-bottom: 10px;
+    }
+    .ayat-sumber {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* MENU 7: AMPLOP DIGITAL / KIRIM HADIAH */
+    .sec-hadiah {
+      background: var(--bg-cream);
+    }
+    .hadiah-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+    .gift-box-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 10px;
+      position: relative;
+    }
+    .gift-box {
+      background: var(--card-bg);
+      border: none;
+      border-radius: 20px;
+      padding: 30px 45px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      transition: transform 0.2s ease;
+    }
+    .gift-box:active { transform: scale(0.95); }
+    .gift-box.hide { display: none; }
+
+    .gift-box.shake {
+      animation: shakeHadiah 0.5s ease;
+    }
+    @keyframes shakeHadiah {
+      0%, 100% { transform: rotate(0deg) translateX(0); }
+      10% { transform: rotate(-9deg) translateX(-4px); }
+      20% { transform: rotate(9deg) translateX(4px); }
+      30% { transform: rotate(-11deg) translateX(-6px); }
+      40% { transform: rotate(11deg) translateX(6px); }
+      50% { transform: rotate(-9deg) translateX(-4px); }
+      60% { transform: rotate(9deg) translateX(4px); }
+      70% { transform: rotate(-6deg) translateX(-3px); }
+      80% { transform: rotate(6deg) translateX(3px); }
+      90% { transform: rotate(-3deg) translateX(-1px); }
+    }
+
+    .gift-emoji {
+      font-size: 3rem;
+      display: inline-block;
+      animation: goyangHadiah 2s ease-in-out infinite;
+    }
+    @keyframes goyangHadiah {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-10deg); }
+      75% { transform: rotate(10deg); }
+    }
+    .gift-box.opened .gift-emoji {
+      animation: bukaHadiahAnim 0.55s ease forwards;
+    }
+    @keyframes bukaHadiahAnim {
+      0% { transform: scale(1) rotate(0deg); }
+      30% { transform: scale(1.4) rotate(-18deg); }
+      60% { transform: scale(1.7) rotate(18deg); }
+      100% { transform: scale(0) rotate(360deg); opacity: 0; }
+    }
+
+    /* CONFETTI BURST SAAT GIFT DIBUKA */
+    .confetti-burst {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+      z-index: 20;
+    }
+    .confetti-piece {
+      position: absolute;
+      top: 0;
+      left: 0;
+      font-size: 1.2rem;
+      opacity: 1;
+      animation: confettiFly 0.9s ease-out forwards;
+    }
+    @keyframes confettiFly {
+      0% { transform: translate(0, 0) scale(0.5) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(1) rotate(var(--rot)); opacity: 0; }
+    }
+
+    .gift-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+
+    .gift-cards {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.6s ease, opacity 0.6s ease;
+    }
+    .gift-cards.show {
+      max-height: 1000px;
+      opacity: 1;
+      margin-top: 15px;
+    }
+    .gift-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 22px 20px;
+      margin-bottom: 14px;
+      text-align: center;
+      animation: munculKartu 0.5s ease;
+    }
+    @keyframes munculKartu {
+      0% { transform: translateY(20px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+    .bank-name {
+      font-family: 'Georgia', serif;
+      font-size: 1.1rem;
+      color: var(--javanese-brown);
+      margin-bottom: 6px;
+    }
+    .dana-logo-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .dana-logo {
+      background: #118EEA;
+      color: #ffffff;
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+      padding: 8px 22px;
+      border-radius: 10px;
+      display: inline-block;
+      box-shadow: 0 4px 10px rgba(17,142,234,0.3);
+    }
+    .hadiah-thanks {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      text-align: center;
+      max-width: 320px;
+      margin: 4px auto 0;
+      animation: munculKartu 0.5s ease 0.15s both;
+    }
+    .bank-rek {
+      font-size: 1.3rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+    .bank-owner {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .btn-copy {
+      background: var(--javanese-brown);
+      color: #fff;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-copy.copied {
+      background: var(--terracotta);
+    }
+
+    /* EFEK BUNGA BERJATUHAN */
+    .falling-petals {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 5;
+      overflow: hidden;
+    }
+    .petal {
+      position: absolute;
+      top: -10%;
+      font-size: 1.2rem;
+      opacity: 0.85;
+      animation-name: jatuhBunga, goyangBunga;
+      animation-timing-function: linear, ease-in-out;
+      animation-iteration-count: infinite, infinite;
+      will-change: transform;
+    }
+    @keyframes jatuhBunga {
+      0%   { top: -10%; }
+      100% { top: 110%; }
+    }
+    @keyframes goyangBunga {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      50% { transform: translateX(30px) rotate(180deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== EFEK BUNGA BERJATUHAN ==================== -->
+  <div class="falling-petals" id="fallingPetals"></div>
+
+  <!-- ==================== HALAMAN INTRO/COVER ==================== -->
+  <div class="intro-container" id="introContainer">
+    <video playsinline muted autoplay preload="auto" id="introVideo">
+      <source src="video intro.mp4" type="video/mp4">
+    </video>
+
+    <div class="action-area" id="actionArea">
+      <div class="kepada-yth">
+        <p>Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+        <h3 id="namaTamu">Tamu Undangan</h3>
+      </div>
+      <button class="btn-buka" onclick="event.stopPropagation(); prosesOutro()">Buka Undangan</button>
+    </div>
+  </div>
+
+  <!-- tombol fallback kalau musik diblokir autoplay oleh browser -->
+  <button class="btn-enable-sound" id="btnEnableSound" onclick="aktifkanSuara()">🔊 Aktifkan Suara</button>
+
+  <!-- ==================== BACKSOUND MUSIK ==================== -->
+  <audio id="backgroundMusic">
+    <source src="musik-undangan.aac" type="audio/aac">
+  </audio>
+
+  <!-- ==================== HALAMAN ISI UNDANGAN (JAVA MODERN) ==================== -->
+  <div class="main-invitation" id="mainContent">
+    
+    <button id="musicToggle" class="btn-music-floating" onclick="toggleMusik()">🎵</button>
+
+    <!-- MENU 1: COVER ISI -->
+    <section class="sec-cover">
+      <p class="cover-sub">Undangan Pernikahan</p>
+      <h1 class="cover-names">Nur Rohman Wahid<br><span class="cover-ampersand">&</span><br>Asna Wati</h1>
+      <p class="cover-date">Kamis, 13 Agustus 2026 • Sukamanah III, Pekon Bandung Baru,
+Kec. Adiluwih, Kab. Pringsewu, Lampung</p>
+    </section>
+
+    <!-- MENU 2: PROFIL MEMPELAI (ARCH ARCHITECTURE) -->
+    <section class="sec-mempelai">
+      <p class="section-title-sub">Mempelai</p>
+      <h2 class="section-title-main">Mempelai Pengantin</h2>
+      <p class="opening">Kombinasi adat Jawa dalam balutan desain modern minimalis yang hangat.</p>
+
+      <!-- Mempelai Pria -->
+      <div class="mempelai-wrapper">
+        <div class="arch-frame">
+          <img src="rohman.jpeg" alt="Foto Nur Rohman Wahid">
+        </div>
+        <h3 class="mempelai-name">Nur Rohman Wahid</h3>
+        <p class="mempelai-parents">Putra dari<br>Bapak (Alm.) Solihin & Ibu Sulastri</p>
+      </div>
+
+      <!-- Mempelai Wanita -->
+      <div class="mempelai-wrapper">
+        <div class="arch-frame">
+          <img src="wanita.jpeg" alt="Foto Asna Wati">
+        </div>
+        <h3 class="mempelai-name">Asna Wati</h3>
+        <p class="mempelai-parents">Putri dari<br>Bapak Mardi & Ibu Siti Fatimah</p>
+      </div>
+    </section>
+
+    <!-- MENU AYAT SUCI AL-QURAN -->
+    <section class="sec-ayat">
+      <p class="section-title-sub">Ayat Suci</p>
+      <h2 class="section-title-main">QS. Ar-Rum : 21</h2>
+      <p class="ayat-arab">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنْفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِقَوْمٍ يَتَفَكَّرُونَ</p>
+      <p class="ayat-latin">"Wa min āyātihī an khalaqa lakum min anfusikum azwājal litaskunū ilaihā wa ja'ala bainakum mawaddataw wa raḥmah, inna fī żālika la'āyātil liqaumiy yatafakkarụn"</p>
+      <p class="ayat-arti">"Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, serta Dia menjadikan di antaramu rasa kasih dan sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat tanda-tanda kebesaran Allah bagi kaum yang berpikir."</p>
+      <p class="ayat-sumber">— QS. Ar-Rum Ayat 21</p>
+    </section>
+
+    <!-- MENU 3: COUNTDOWN TIMER -->
+    <section class="sec-countdown">
+      <p class="section-title-sub">Waktu</p>
+      <h2 class="section-title-main">Hitung Mundur Acara</h2>
+      
+      <div class="countdown-container">
+        <div class="countdown-box"><span class="num" id="days">00</span><span class="label">Hari</span></div>
+        <div class="countdown-box"><span class="num" id="hours">00</span><span class="label">Jam</span></div>
+        <div class="countdown-box"><span class="num" id="minutes">00</span><span class="label">Menit</span></div>
+        <div class="countdown-box"><span class="num" id="seconds">00</span><span class="label">Detik</span></div>
+      </div>
+    </section>
+
+    <!-- MENU 4: RANGKAIAN ACARA -->
+    <section class="sec-acara">
+      <p class="section-title-sub">Agenda</p>
+      <h2 class="section-title-main">Rangkaian Acara</h2>
+
+      <div class="acara-card">
+        <h3 class="acara-title">Akad Nikah</h3>
+        <p class="acara-date">Kamis, 13 Agustus 2026</p>
+        <p class="acara-time">08.00 - Selesai</p>
+        <p class="acara-venue">Kediaman Mempelai Wanita</p>
+        <p class="acara-address">Sukamanah III</p>
+      </div>
+
+      <div class="acara-card">
+        <h3 class="acara-title">Resepsi</h3>
+        <p class="acara-date">Kamis, 13 Agustus 2026</p>
+        <p class="acara-time">11.00 - Selesai</p>
+        <p class="acara-venue">Kediaman Mempelai Wanita</p>
+        <p class="acara-address">Sukamanah III</p>
+      </div>
+    </section>
+
+    <!-- MENU 5: GOOGLE MAPS -->
+    <section class="sec-lokasi">
+      <p class="section-title-sub">Peta</p>
+      <h2 class="section-title-main">Denah & Lokasi</h2>
+
+      <div class="map-wrapper">
+        <div class="map-container">
+          <iframe src="https://www.google.com/maps?q=-5.23763,104.9910633&z=17&output=embed" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+      </div>
+      <a href="https://www.google.com/maps?q=-5.23763,104.9910633&z=17" target="_blank" class="btn-maps">📍 Buka Google Maps</a>
+    </section>
+
+    <!-- MENU 7: AMPLOP DIGITAL / KIRIM HADIAH -->
+    <section class="sec-hadiah">
+      <p class="section-title-sub">Tanda Kasih</p>
+      <h2 class="section-title-main">Kirim Hadiah</h2>
+      <p class="hadiah-desc">Doa restu Bapak/Ibu/Saudara/i merupakan karunia yang sangat berarti bagi kami. Namun apabila berkenan, kami juga menyediakan fitur kirim hadiah secara cashless.</p>
+
+      <div class="gift-box-wrapper">
+        <button class="gift-box" id="giftBox" onclick="bukaHadiah()">
+          <span class="gift-emoji" id="giftEmoji">🎁</span>
+          <span class="gift-label">Ketuk untuk buka</span>
+        </button>
+      </div>
+
+      <div class="gift-cards" id="giftCards">
+        <div class="gift-card">
+          <div class="dana-logo-wrap">
+            <span class="dana-logo">DANA</span>
+          </div>
+          <p class="bank-rek">081234567890</p>
+          <p class="bank-owner">a.n. NUR ROHMAN WAHID</p>
+          <button class="btn-copy" onclick="salinRekening('0887437423484', this)">Salin Nomor DANA</button>
+        </div>
+
+        <p class="hadiah-thanks">Terima kasih banyak atas perhatian dan kebaikan Bapak/Ibu/Saudara/i. Apabila berhalangan hadir, kiriman hadiah melalui DANA di atas akan sangat berarti bagi kami. 🙏</p>
+      </div>
+    </section>
+
+    <!-- MENU 6: KOTAK UCAPAN & RSVP -->
+    <section class="sec-ucapan">
+      <p class="section-title-sub">TAMU</p>
+      <h2 class="section-title-main">Ucapan & Konfirmasi</h2>
+
+      <div class="form-box">
+        <form onsubmit="event.preventDefault(); alert('Ucapan restu Anda telah tersimpan!');">
+          <input type="text" placeholder="Nama Anda" required>
+          <select required>
+            <option value="" disabled selected>Konfirmasi Kehadiran</option>
+            <option value="hadir">Hadir</option>
+            <option value="tidak_hadir">Tidak Hadir</option>
+          </select>
+          <textarea placeholder="Tulis ucapan dan doa..." rows="4" required></textarea>
+          <button type="submit">KIRIM UCAPAN</button>
+        </form>
+        <div class="ucapan-feed">Belum ada ucapan</div>
+      </div>
+    </section>
+
+    <!-- FOOTER BANNER -->
+    <section class="sec-footer">
+      <h2 class="footer-names">Rohman & Asna</h2>
+      <p class="footer-thanks">Terima kasih atas doa restu Bapak/Ibu/Saudara/i sekalian</p>
+      <p class="credit-text">Created by Amir<br><a href="https://wa.me/6285809095479" target="_blank" style="color:#2bdb39; text-decoration:underline;">085809095479</a></p>
+    </section>
+
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    const video = document.getElementById('introVideo');
+    const actionArea = document.getElementById('actionArea');
+    const introContainer = document.getElementById('introContainer');
+    const mainContent = document.getElementById('mainContent');
+    const musik = document.getElementById('backgroundMusic');
+    const btnMusic = document.getElementById('musicToggle');
+    const btnEnableSound = document.getElementById('btnEnableSound');
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const namaTamu = urlParams.get('to');
+    if (namaTamu) {
+      document.getElementById('namaTamu').innerText = namaTamu;
+    }
+
+    // === TAMPILKAN "KEPADA YTH" + TOMBOL BUKA TEPAT DI DETIK KE-8 ===
+    // Video akan berhenti (pause) persis di detik ke-8. Sisa durasi video
+    // (detik 8 s/d akhir, termasuk transisi gelap di sekitar detik ke-9)
+    // baru akan lanjut diputar SETELAH tombol "Buka Undangan" diklik.
+    // Jadi transisi gelap tersebut jadi penanda visual bahwa tamu memang
+    // sudah mengklik tombol "Buka Undangan".
+    const detikMunculTombol = 8; // titik video berhenti & tombol muncul
+    let videoIntroSelesai = false;
+
+    video.addEventListener('timeupdate', () => {
+      if (!videoIntroSelesai && video.currentTime >= detikMunculTombol) {
+        videoIntroSelesai = true;
+        video.pause();
+        actionArea.classList.add('show');
+      }
+    });
+
+    // fallback jaga-jaga kalau timeupdate tidak sempat kepicu di atas ambang
+    // (misalnya video lebih pendek dari detikMunculTombol)
+    video.addEventListener('ended', () => {
+      if (!videoIntroSelesai) {
+        videoIntroSelesai = true;
+        actionArea.classList.add('show');
+      }
+    });
+
+    // === COBA AUTOPLAY VIDEO + MUSIK SAAT HALAMAN PERTAMA DIBUKA ===
+    // Video otomatis jalan karena muted+autoplay (diizinkan semua browser).
+    // Musik butuh trik: banyak browser (terutama mobile) tetap memblokir
+    // autoplay bersuara tanpa ada interaksi user sama sekali.
+    // Jadi kita coba play musik langsung, kalau diblokir, munculkan
+    // tombol kecil "Aktifkan Suara" dan pasang listener di seluruh halaman
+    // suparan sentuhan/klik PERTAMA di mana saja langsung memutar musik.
+    window.addEventListener('load', () => {
+      video.play().catch(() => {});
+      cobaPutarMusikOtomatis();
+      buatBungaBerjatuhan();
+    });
+
+    // === EFEK BUNGA (KELOPAK) BERJATUHAN TERUS MENERUS ===
+    function buatBungaBerjatuhan() {
+      const container = document.getElementById('fallingPetals');
+      const jenisBunga = ['🌸', '🌺', '🌼', '🌷'];
+      const jumlahBunga = 14;
+
+      for (let i = 0; i < jumlahBunga; i++) {
+        const petal = document.createElement('span');
+        petal.className = 'petal';
+        petal.textContent = jenisBunga[Math.floor(Math.random() * jenisBunga.length)];
+
+        const posisiKiri = Math.random() * 100;
+        const durasiJatuh = 8 + Math.random() * 8;
+        const durasiGoyang = 3 + Math.random() * 2;
+        const jeda = Math.random() * 10;
+        const ukuran = 0.9 + Math.random() * 0.8;
+
+        petal.style.left = posisiKiri + 'vw';
+        petal.style.fontSize = ukuran + 'rem';
+        petal.style.animationDuration = durasiJatuh + 's, ' + durasiGoyang + 's';
+        petal.style.animationDelay = '-' + jeda + 's, -' + jeda + 's';
+
+        container.appendChild(petal);
+      }
+    }
+
+    function cobaPutarMusikOtomatis() {
+      const playPromise = musik.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => {
+            btnEnableSound.classList.remove('show');
+          })
+          .catch(() => {
+            // autoplay musik diblokir browser -> tampilkan tombol fallback
+            btnEnableSound.classList.add('show');
+            aktifkanSaatSentuhPertama();
+          });
+      }
+    }
+
+    function aktifkanSaatSentuhPertama() {
+      const aktifkan = () => {
+        musik.play().then(() => {
+          btnEnableSound.classList.remove('show');
+        }).catch(() => {});
+        document.removeEventListener('click', aktifkan);
+        document.removeEventListener('touchstart', aktifkan);
+      };
+      document.addEventListener('click', aktifkan, { once: true });
+      document.addEventListener('touchstart', aktifkan, { once: true });
+    }
+
+    function aktifkanSuara() {
+      musik.play().then(() => {
+        btnEnableSound.classList.remove('show');
+      }).catch(() => {});
+    }
+
+    function prosesOutro() {
+      actionArea.classList.remove('show');
+      if (musik.paused) {
+        musik.play().catch(error => console.log("Autoplay diblokir:", error));
+      }
+
+      // lanjutkan video dari detik ke-8 (titik dia berhenti) sampai
+      // benar-benar habis, termasuk transisi gelap di sekitar detik ke-9
+      video.play().catch(() => {});
+
+      function pindahKeHalamanUtama() {
+        mainContent.style.display = 'block';
+        introContainer.style.opacity = '0';
+        setTimeout(() => {
+          introContainer.style.display = 'none';
+        }, 900);
+      }
+
+      video.addEventListener('ended', pindahKeHalamanUtama, { once: true });
+
+      // jaring pengaman: kalau event 'ended' gagal kepicu di device tertentu,
+      // tetap lanjut ke halaman utama setelah durasi sisa video + sedikit buffer
+      const sisaWaktu = (video.duration && !isNaN(video.duration))
+        ? (video.duration - video.currentTime) * 1000 + 1500
+        : 4000;
+      setTimeout(pindahKeHalamanUtama, sisaWaktu);
+    }
+
+    // === KIRIM HADIAH: ANIMASI BUKA GIFT BOX + SALIN NO. REKENING ===
+    function bukaHadiah() {
+      const box = document.getElementById('giftBox');
+      const cards = document.getElementById('giftCards');
+      const wrapper = box.parentElement;
+
+      box.classList.add('shake');
+
+      setTimeout(() => {
+        box.classList.remove('shake');
+        box.classList.add('opened');
+        buatConfetti(wrapper);
+      }, 500);
+
+      setTimeout(() => {
+        box.classList.add('hide');
+        cards.classList.add('show');
+      }, 1050);
+    }
+
+    function buatConfetti(wrapper) {
+      const container = document.createElement('div');
+      container.className = 'confetti-burst';
+      const partikel = ['🎉', '✨', '🎊', '💛', '🤍', '🌸'];
+      const jumlah = 18;
+
+      for (let i = 0; i < jumlah; i++) {
+        const p = document.createElement('span');
+        p.className = 'confetti-piece';
+        p.textContent = partikel[Math.floor(Math.random() * partikel.length)];
+
+        const sudut = Math.random() * 2 * Math.PI;
+        const jarak = 60 + Math.random() * 90;
+        const dx = Math.cos(sudut) * jarak;
+        const dy = Math.sin(sudut) * jarak - 20;
+        const rot = (Math.random() * 360) + 'deg';
+
+        p.style.setProperty('--dx', dx + 'px');
+        p.style.setProperty('--dy', dy + 'px');
+        p.style.setProperty('--rot', rot);
+        p.style.animationDelay = (Math.random() * 0.1) + 's';
+
+        container.appendChild(p);
+      }
+
+      wrapper.appendChild(container);
+      setTimeout(() => container.remove(), 1200);
+    }
+
+    function salinRekening(nomor, btn) {
+      navigator.clipboard.writeText(nomor).then(() => {
+        const teksAsli = btn.innerText;
+        btn.innerText = 'Tersalin!';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.innerText = teksAsli;
+          btn.classList.remove('copied');
+        }, 2000);
+      }).catch(() => {
+        alert('Nomor rekening: ' + nomor);
+      });
+    }
+
+    function toggleMusik() {
+      if (musik.paused) {
+        musik.play();
+        btnMusic.innerText = "🎵";
+        btnMusic.classList.remove('paused');
+      } else {
+        musik.pause();
+        btnMusic.innerText = "🔇";
+        btnMusic.classList.add('paused');
+      }
+    }
+
+    // TARGET COUNTDOWN (13 Agustus 2026)
+    const targetDate = new Date("August 13, 2026 08:00:00").getTime();
+    setInterval(() => {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("days").innerText = days < 10 ? "0" + days : days;
+      document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+      document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+      document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+    }, 1000);
+  </script>
+</body>
+</html>
